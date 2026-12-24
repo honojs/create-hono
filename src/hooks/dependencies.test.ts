@@ -6,7 +6,6 @@ import { existsSync, mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { cwd } from 'node:process'
-import { checkPackageManagerInstalled } from './dependencies'
 
 let cmdBuffer = ''
 
@@ -16,7 +15,7 @@ const packageManagersCommands: { [key: string]: string[] } = {
   pnpm: 'pnpm run bin'.split(' '),
   // Yarn 2+ refuses `yarn run` here, as this repository has no yarn.lock.
   // npm_config_user_agent tells the bin the package manager anyway.
-  yarn: [join(cwd(), 'bin')],
+  yarn: [join(cwd(), 'dist/index.js')],
 }
 
 const knownPackageManagerNames: string[] = Object.keys(packageManagersCommands)
@@ -28,20 +27,24 @@ const packageManagersLockfiles: { [key: string]: string } = {
   yarn: 'yarn.lock',
 }
 
+// Yarn refuses to run in this repository, as `packageManager` is pnpm
 const installedPackageManagerNames = await Promise.all(
-  knownPackageManagerNames.map(checkPackageManagerInstalled),
+  knownPackageManagerNames.map((pm) =>
+    execa(pm, ['--version'], { cwd: tmpdir() }).then(
+      () => true,
+      () => false,
+    ),
+  ),
 ).then((results: boolean[]) =>
   knownPackageManagerNames.filter((_, index) => results[index]),
 )
 
-// Run build to have ./bin
-execaSync('bun', 'run build'.split(' '))
-execaSync('chmod', ['+x', './bin'])
+// Run build to have ./dist/index.js
+execaSync('pnpm', 'run build'.split(' '))
 
 describe('dependenciesHook', async () => {
   afterAll(() => {
     rmSync('test-dir', { recursive: true, force: true })
-    rmSync('bin') // Might be beneficial to remove the bin file
   })
 
   describe.each(installedPackageManagerNames.map((p) => ({ pm: p })))(
