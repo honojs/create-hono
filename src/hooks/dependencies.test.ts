@@ -1,6 +1,6 @@
 import { execa, execaSync } from 'execa'
 import type { ExecaChildProcess } from 'execa'
-import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test'
 import { Buffer } from 'node:buffer'
 import { existsSync, mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'

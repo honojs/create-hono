@@ -1,4 +1,4 @@
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+// oxlint-disable-next-line typescript/no-explicit-any
 type HookSignature = (...args: any[]) => any
 export class Hook<HookFunction extends HookSignature> {
   #hookMap: Map<string, HookFunction[]>

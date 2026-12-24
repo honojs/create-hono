@@ -140,7 +140,6 @@ async function main(
         default: false,
       })
       if (!response) {
-        // eslint-disable-next-line n/no-process-exit
         process.exit(1)
       }
     }
@@ -221,7 +220,6 @@ async function main(
         picocolor.bold(`cd ${target}`),
       )
     }
-    // eslint-disable-next-line n/no-process-exit
     process.exit(0)
   })
 }
