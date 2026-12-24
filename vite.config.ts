@@ -154,4 +154,14 @@ export default defineConfig({
       },
     ],
   },
+  pack: {
+    entry: ['src/index.ts'],
+    format: ['esm'],
+    dts: false,
+    clean: true,
+    target: false,
+    banner: { js: '#!/usr/bin/env node' },
+    fixedExtension: false,
+    deps: { alwaysBundle: [/.*/] },
+  },
 })

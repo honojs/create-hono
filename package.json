@@ -3,10 +3,10 @@
   "version": "0.20.0",
   "type": "module",
   "scripts": {
-    "build": "bun build ./src/index.ts --outfile=./bin --target=node --format=esm --banner='#!/usr/bin/env node'",
-    "bin": "./bin",
+    "build": "vp pack",
+    "bin": "./dist/index.js",
     "test": "vp test --run",
-    "prepack": "bun run build",
+    "prepack": "pnpm run build",
     "release": "np --no-publish",
     "lint": "vp lint src",
     "lint:fix": "vp lint --fix src",
@@ -14,9 +14,9 @@
     "format:fix": "vp fmt src",
     "typecheck": "tsgo --noEmit"
   },
-  "bin": "./bin",
+  "bin": "./dist/index.js",
   "files": [
-    "bin"
+    "dist"
   ],
   "author": "Yusuke Wada <https://github.com/yusukebe>",
   "license": "MIT",
@@ -28,6 +28,7 @@
   "publishConfig": {
     "registry": "https://registry.npmjs.org"
   },
+  "packageManager": "pnpm@11.24.0",
   "devDependencies": {
     "@bluwy/giget-core": "0.1.6",
     "@inquirer/confirm": "5.1.8",
