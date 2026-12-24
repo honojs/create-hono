@@ -1,45 +1,45 @@
-import { describe, expect, it, vi } from 'vitest'
+import { describe, expect, it, vi } from 'vite-plus/test'
 import { join } from 'node:path'
 import { afterCreateHook } from './after-create'
 
-describe('afterCreateHook', () => {
-  describe('cloudflare-workers', () => {
-    describe('rewriteWranglerHook', async () => {
-      vi.mock('fs', () => {
-        const directoryPath = './tmp'
-        const mockFiles: Record<string, string> = {
-          [join(directoryPath, 'wrangler.toml')]: `
+vi.mock('fs', () => {
+  const directoryPath = './tmp'
+  const mockFiles: Record<string, string> = {
+    [join(directoryPath, 'wrangler.toml')]: `
 name = "%%PROJECT_NAME%%"
 compatibility_date = "2023-12-01"
 
 [env.staging]
 name = "%%PROJECT_NAME%%-staging"`.trim(),
-          [join(directoryPath, 'wrangler.json')]: `
+    [join(directoryPath, 'wrangler.json')]: `
 "name": "%%PROJECT_NAME%%",
 "compatibility_date": "2023-12-01",
 "env": {
   "staging": {
   "name": "%%PROJECT_NAME%%-staging"
 }`.trim(),
-          [join(directoryPath, 'cloudflare.config.ts')]: `
+    [join(directoryPath, 'cloudflare.config.ts')]: `
 export default defineConfig({
   worker: {
     name: '%%PROJECT_NAME%%',
     compatibilityDate: '2023-12-01',
   },
 })`.trim(),
-        }
+  }
 
-        return {
-          readFileSync: vi.fn((path: string) => {
-            if (mockFiles[path]) {
-              return mockFiles[path]
-            }
-          }),
-          writeFileSync: vi.fn(),
-        }
-      })
+  return {
+    readFileSync: vi.fn((path: string) => {
+      if (mockFiles[path]) {
+        return mockFiles[path]
+      }
+    }),
+    writeFileSync: vi.fn(),
+  }
+})
 
+describe('afterCreateHook', () => {
+  describe('cloudflare-workers', () => {
+    describe('rewriteWranglerHook', async () => {
       const { readFileSync, writeFileSync } = await import('node:fs')
 
       const projectName = 'test-projectNAME+123'

@@ -5,13 +5,13 @@
   "scripts": {
     "build": "bun build ./src/index.ts --outfile=./bin --target=node --format=esm --banner='#!/usr/bin/env node'",
     "bin": "./bin",
-    "test": "vitest --run",
+    "test": "vp test --run",
     "prepack": "bun run build",
     "release": "np --no-publish",
-    "lint": "eslint --ext js,ts src",
-    "lint:fix": "eslint --ext js,ts src --fix",
-    "format": "prettier src --check",
-    "format:fix": "prettier src --write",
+    "lint": "vp lint src",
+    "lint:fix": "vp lint --fix src",
+    "format": "vp fmt --check src",
+    "format:fix": "vp fmt src",
     "typecheck": "tsgo --noEmit"
   },
   "bin": "./bin",
@@ -30,20 +30,17 @@
   },
   "devDependencies": {
     "@bluwy/giget-core": "0.1.6",
-    "@hono/eslint-config": "1.0.2",
     "@inquirer/confirm": "5.1.8",
     "@inquirer/input": "4.1.8",
     "@inquirer/select": "4.1.0",
     "@types/node": "22.13.11",
     "@typescript/native-preview": "7.0.0-dev.20260220.1",
     "commander": "13.1.0",
-    "eslint": "9.23.0",
     "execa": "8.0.1",
     "nano-spawn": "1.0.1",
     "nanospinner": "1.2.2",
     "np": "10.2.0",
     "picocolors": "1.1.1",
-    "prettier": "3.5.3",
-    "vitest": "3.0.9"
+    "vite-plus": "1.11.1"
   }
 }
